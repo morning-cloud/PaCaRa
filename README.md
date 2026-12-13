@@ -42,6 +42,13 @@
 - **駅名は非対応**（駅コードを数値で表示）。駅名表示機能は本公開版には含みません。
 - 対応カードは交通系IC共通領域（Suica/PASMO/ICOCA 等）を想定。
 
+## 使い方
+
+1. ビルドしたAPKをAndroid端末にインストールして起動します。
+2. 端末のNFCを有効にします。
+3. 交通系ICカード（Suica/PASMO/ICOCA 等）を端末の背面にかざします。
+4. **残高**と**利用履歴**（日付・処理/機器種別・入出場駅コード・残高・増減額）が一覧表示されます。
+
 ## ビルド
 
 1. Android SDK（API 36 / build-tools 37）を用意し、`local.properties` の `sdk.dir` を設定
@@ -51,6 +58,8 @@
 ```bash
 ./gradlew assembleDebug
 ```
+
+生成物: `app/build/outputs/apk/debug/app-debug.apk`
 
 ## 法的留意
 
