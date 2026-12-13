@@ -1,0 +1,5 @@
+// PaCaRa - ルートビルドスクリプト
+// 新規オリジナルアプリ（交通系IC / FeliCa 残高・履歴リーダー）
+plugins {
+    id 'com.android.application' version '8.10.1' apply false
+}

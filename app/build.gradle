@@ -1,0 +1,66 @@
+plugins {
+    id 'com.android.application'
+}
+
+// --- ID・バージョン・ビルド時刻（APKファイル名とメタ情報で共有）---
+def appId = "com.gmail.morningcloud.mail.pacara"
+def appVersionName = "1.0"
+def appVersionCode = 1
+def buildDate = new Date()
+def jst = TimeZone.getTimeZone("Asia/Tokyo")
+def buildTime = buildDate.format("yyyy-MM-dd'T'HH:mm:ssXXX", jst)   // ビルド日時(ISO8601)
+def buildStamp = buildDate.format("yyyyMMdd-HHmmss", jst)           // ファイル名用タイムスタンプ
+def buildId = "PaCaRa-" + buildStamp                                // ビルドID
+
+android {
+    namespace 'com.gmail.morningcloud.mail'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId appId
+        minSdk 26
+        targetSdk 36
+        versionCode appVersionCode
+        versionName appVersionName
+
+        // (1) BuildConfig 経由でアプリ内から参照可能にする
+        //     APPLICATION_ID / VERSION_NAME / VERSION_CODE は自動生成される
+        buildConfigField "String", "BUILD_TIME", "\"${buildTime}\""
+        buildConfigField "String", "BUILD_ID", "\"${buildId}\""
+
+        // (2) AndroidManifest の meta-data にも埋め込む（aapt / PackageManager から外部確認可能）
+        manifestPlaceholders = [buildTime: buildTime, buildId: buildId]
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    // 出力APKのファイル名に ID・バージョン・ビルド日時を反映する
+    //   例: com.gmail.morningcloud.mail.pacara_v1.0-1_20261213-134614_debug.apk
+    applicationVariants.all { variant ->
+        variant.outputs.all { output ->
+            output.outputFileName =
+                "${appId}_v${appVersionName}-${appVersionCode}_${buildStamp}_${variant.buildType.name}.apk"
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+}

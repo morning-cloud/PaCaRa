@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PaCaRa</string>
+
+    <!-- 共通 -->
+    <string name="dash">―</string>
+    <string name="balance_label">残高</string>
+    <string name="history_label">利用履歴</string>
+
+    <!-- 状態メッセージ -->
+    <string name="status_ready">カードをかざしてください</string>
+    <string name="status_no_nfc">この端末はNFCに対応していません</string>
+    <string name="status_nfc_disabled">NFCが無効です。設定でONにしてください</string>
+    <string name="status_read_success_type">読み取りました（%1$s）</string>
+    <string name="status_read_error">読み取りに失敗しました。もう一度かざしてください</string>
+    <string name="status_not_transit">カードを読み取れませんでした（対応: 交通系IC）</string>
+    <string name="card_type_transit">交通系IC</string>
+
+    <!-- 書式 -->
+    <string name="idm_format">IDm: %1$s</string>
+    <string name="station_code_format">入 %1$s → 出 %2$s</string>
+    <!-- ビルド情報フッター: ID / バージョン(コード) / ビルド日時 / ビルドID -->
+    <string name="build_info_format">ID: %1$s ・ v%2$s (%3$d)\nBuild: %4$s ・ %5$s</string>
+</resources>

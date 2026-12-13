@@ -1,0 +1,9 @@
+## local.properties の記入例。
+## このファイルを local.properties にコピーし、お使いの環境の Android SDK の場所を設定してください。
+## （local.properties は環境依存のため、バージョン管理対象外です）
+##
+## 例:
+##   Windows: sdk.dir=C:/Users/<ユーザー名>/AppData/Local/Android/Sdk
+##   macOS  : sdk.dir=/Users/<ユーザー名>/Library/Android/sdk
+##   Linux  : sdk.dir=/home/<ユーザー名>/Android/Sdk
+sdk.dir=/path/to/Android/Sdk

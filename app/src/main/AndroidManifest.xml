@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- NFC（FeliCa 読み取り）に必要な権限・機能宣言 -->
+    <uses-permission android:name="android.permission.NFC" />
+    <uses-feature
+        android:name="android.hardware.nfc"
+        android:required="true" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.PaCaRa">
+
+        <!-- ビルド時に埋め込むメタ情報（aapt / PackageManager から参照可能） -->
+        <meta-data android:name="build_time" android:value="${buildTime}" />
+        <meta-data android:name="build_id" android:value="${buildId}" />
+
+        <!-- 前面読み取り（enableReaderMode）方式のため、
+             TECH_DISCOVERED の intent-filter は不要。
+             ランチャーActivityのみを公開する。 -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>
