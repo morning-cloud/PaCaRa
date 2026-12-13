@@ -2,8 +2,9 @@
 <resources>
     <color name="white">#FFFFFFFF</color>
     <color name="black">#FF000000</color>
-    <color name="colorPrimary">#0B6E4F</color>
-    <color name="colorPrimaryVariant">#095C41</color>
-    <color name="colorSecondary">#2FBF71</color>
-    <color name="colorSecondaryVariant">#249D5A</color>
+    <!-- ランチャーアイコン（青緑のオーブ）と同じ色系統 -->
+    <color name="colorPrimary">#00697A</color>
+    <color name="colorPrimaryVariant">#004D5A</color>
+    <color name="colorSecondary">#26B5C6</color>
+    <color name="colorSecondaryVariant">#1593A4</color>
 </resources>

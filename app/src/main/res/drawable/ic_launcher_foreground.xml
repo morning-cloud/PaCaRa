@@ -1,24 +1,78 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ランチャーアイコン前景: ICカードを模した白いカード＋NFC電波 -->
+<!-- ランチャーアイコン前景: オーブ（球体＋三日月）に重ねたICカード2枚 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- カード本体 -->
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M30,42 h40 a4,4 0 0 1 4,4 v24 a4,4 0 0 1 -4,4 h-40 a4,4 0 0 1 -4,-4 v-24 a4,4 0 0 1 4,-4 z" />
-    <!-- カードのICチップ -->
-    <path
-        android:fillColor="#0B6E4F"
-        android:pathData="M33,48 h10 v9 h-10 z" />
-    <!-- NFC電波（弧） -->
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M78,40 a18,18 0 0 1 0,28 l-3,-3 a14,14 0 0 0 0,-22 z" />
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M74,47 a10,10 0 0 1 0,14 l-3,-3 a6,6 0 0 0 0,-8 z" />
+    <!-- 64x64 で描いたロゴをセーフゾーン(直径66dp)内に収める -->
+    <group
+        android:scaleX="0.95"
+        android:scaleY="0.95"
+        android:translateX="23.6"
+        android:translateY="23.6">
+
+        <!-- オーブ本体（左右反転して三日月を右側に置く） -->
+        <group
+            android:pivotX="32"
+            android:scaleX="-1">
+            <!-- 球体の輪郭 -->
+            <path
+                android:strokeColor="#004D5A"
+                android:strokeAlpha="0.45"
+                android:strokeWidth="2"
+                android:pathData="M5.000 33.500C5.000 17.760 17.760 5.000 33.500 5.000C49.240 5.000 62.000 17.760 62.000 33.500C62.000 49.240 49.240 62.000 33.500 62.000C17.760 62.000 5.000 49.240 5.000 33.500Z" />
+            <!-- 球体（円形グラデーション） -->
+            <path android:pathData="M4.000 32.879C4.000 16.795 16.984 3.758 33.000 3.758C49.016 3.758 62.000 16.795 62.000 32.879C62.000 48.962 49.016 62.000 33.000 62.000C16.984 62.000 4.000 48.962 4.000 32.879Z">
+                <aapt:attr name="android:fillColor">
+                    <gradient
+                        android:type="radial"
+                        android:centerX="33.000"
+                        android:centerY="32.879"
+                        android:gradientRadius="29.000">
+                        <item android:offset="0" android:color="#00697A" />
+                        <item android:offset="1" android:color="#26B5C6" />
+                    </gradient>
+                </aapt:attr>
+            </path>
+            <!-- 内側の三日月 -->
+            <path
+                android:fillColor="#7FDCE8"
+                android:fillAlpha="0.701"
+                android:pathData="M4.986 31.009C4.986 48.125 14.933 62.000 27.203 62.000C36.716 62.000 44.832 53.662 48.000 41.940C45.563 43.221 42.922 43.922 40.164 43.922C27.893 43.922 17.946 30.047 17.946 12.931C17.946 9.083 18.448 5.399 19.367 2.000C10.963 6.419 4.986 17.740 4.986 31.009Z" />
+            <!-- 外側の三日月 -->
+            <path
+                android:fillColor="#B2F0E8"
+                android:fillAlpha="0.701"
+                android:pathData="M0.000 31.009C0.000 48.125 9.947 62.000 22.218 62.000C25.604 62.000 28.815 60.943 31.687 59.053C31.297 59.081 30.902 59.097 30.507 59.097C18.236 59.097 8.289 45.222 8.289 28.106C8.289 20.777 10.111 14.040 13.160 8.734C13.387 6.396 13.802 4.142 14.381 2.000C5.977 6.419 0.000 17.740 0.000 31.009Z" />
+        </group>
+
+        <!-- ICカード2枚（白線） -->
+        <group
+            android:scaleX="1.08"
+            android:scaleY="1.08"
+            android:translateX="-8.08"
+            android:translateY="-4.06">
+            <path
+                android:strokeColor="#FFFFFF"
+                android:strokeAlpha="0.7"
+                android:strokeWidth="2.6"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:pathData="M27,26 v-1.5 a2.5,2.5 0 0 1 2.5,-2.5 h19 a2.5,2.5 0 0 1 2.5,2.5 v12 a2.5,2.5 0 0 1 -2.5,2.5 h-1.5" />
+            <path
+                android:strokeColor="#FFFFFF"
+                android:strokeWidth="2.6"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:pathData="M23.5,28 h19.0 a2.5,2.5 0 0 1 2.5,2.5 v12.0 a2.5,2.5 0 0 1 -2.5,2.5 h-19.0 a2.5,2.5 0 0 1 -2.5,-2.5 v-12.0 a2.5,2.5 0 0 1 2.5,-2.5 z" />
+            <path
+                android:strokeColor="#FFFFFF"
+                android:strokeWidth="2.6"
+                android:strokeLineCap="round"
+                android:pathData="M25,34 h6" />
+        </group>
+    </group>
 </vector>

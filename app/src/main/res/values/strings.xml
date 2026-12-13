@@ -15,6 +15,8 @@
     <string name="status_read_error">読み取りに失敗しました。もう一度かざしてください</string>
     <string name="status_not_transit">カードを読み取れませんでした（対応: 交通系IC）</string>
     <string name="card_type_transit">交通系IC</string>
+    <string name="status_read_interrupted">読み取り中に通信が途切れました。カードを端末の背面に当てたまま、動かさずにお待ちください</string>
+    <string name="status_read_partial">一部のみ読み取りました（%1$d件）。カードを動かさずにもう一度かざしてください</string>
 
     <!-- 書式 -->
     <string name="idm_format">IDm: %1$s</string>

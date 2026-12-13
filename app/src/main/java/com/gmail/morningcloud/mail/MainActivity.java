@@ -15,7 +15,9 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.gmail.morningcloud.mail.nfc.CardData;
 import com.gmail.morningcloud.mail.nfc.FelicaCard;
+import com.gmail.morningcloud.mail.nfc.NfcLog;
 import com.gmail.morningcloud.mail.ui.HistoryAdapter;
+import com.gmail.morningcloud.mail.ui.SystemBars;
 
 import java.util.Locale;
 
@@ -33,11 +35,14 @@ public class MainActivity extends AppCompatActivity implements NfcAdapter.Reader
     private TextView textStatus;
     private TextView textIdm;
     private HistoryAdapter historyAdapter;
+    /** 直近に表示したカードの読み取り結果。 */
+    private CardData lastCard;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        SystemBars.apply(this, findViewById(R.id.root), findViewById(R.id.toolbar));
 
         textBalance = findViewById(R.id.textBalance);
         textStatus = findViewById(R.id.textStatus);
@@ -96,10 +101,14 @@ public class MainActivity extends AppCompatActivity implements NfcAdapter.Reader
      */
     @Override
     public void onTagDiscovered(Tag tag) {
+        NfcLog.d("tag: 検知 techs=" + java.util.Arrays.toString(tag.getTechList()));
         try {
             CardData card = FelicaCard.read(tag);
+            NfcLog.d("tag: 読み取り終了 "
+                    + (card == null ? "結果なし" : card.isEmpty() ? "データなし" : "成功"));
             runOnUiThread(() -> showResult(card));
         } catch (Exception e) {
+            NfcLog.w("tag: 読み取りで例外", e);
             runOnUiThread(() -> {
                 textStatus.setText(R.string.status_read_error);
                 Toast.makeText(this, R.string.status_read_error, Toast.LENGTH_SHORT).show();
@@ -110,12 +119,24 @@ public class MainActivity extends AppCompatActivity implements NfcAdapter.Reader
     /** 読み取り結果を画面に反映する。 */
     private void showResult(CardData card) {
         if (card == null || card.isEmpty()) {
-            textStatus.setText(R.string.status_not_transit);
+            // 通信が途切れて1件も読めなかった場合は「非対応カード」ではなく、かざし直しを促す
+            textStatus.setText(card != null && card.interrupted
+                    ? R.string.status_read_interrupted
+                    : R.string.status_not_transit);
             return;
         }
+        if (card.interrupted && card.isSameStateAs(lastCard) && !lastCard.interrupted) {
+            // 途中で途切れたが、前回すべて読めた同じカード（最新の履歴も同じ）。
+            // 一部しか無い今回の結果で上書きせず、前回の完全な表示を残す。
+            NfcLog.d("tag: 途切れた読み取り。前回の完全な結果を維持");
+            return;
+        }
+        lastCard = card;
         int balance = card.currentBalance();
-        textStatus.setText(getString(R.string.status_read_success_type,
-                getString(R.string.card_type_transit)));
+        textStatus.setText(card.interrupted
+                ? getString(R.string.status_read_partial, card.history.size())
+                : getString(R.string.status_read_success_type,
+                        getString(R.string.card_type_transit)));
         textBalance.setText(balance >= 0
                 ? String.format(Locale.JAPAN, "¥%,d", balance)
                 : "―");
