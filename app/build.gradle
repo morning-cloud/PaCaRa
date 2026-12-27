@@ -3,7 +3,7 @@ plugins {
 }
 
 // --- ID・バージョン・ビルド時刻（APKファイル名とメタ情報で共有）---
-def appId = "com.gmail.morningcloud.mail.pacara"
+def appId = "io.github.morning_cloud.pacara"
 def appVersionName = "1.0"
 def appVersionCode = 1
 def buildDate = new Date()
@@ -49,7 +49,7 @@ android {
     }
 
     // 出力APKのファイル名に ID・バージョン・ビルド日時を反映する
-    //   例: com.gmail.morningcloud.mail.pacara_v1.0-1_20261213-134614_debug.apk
+    //   例: io.github.morning_cloud.pacara_v1.0-1_20261213-134614_debug.apk
     applicationVariants.all { variant ->
         variant.outputs.all { output ->
             output.outputFileName =

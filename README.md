@@ -18,7 +18,7 @@
 
 | 項目 | 値 |
 |------|-----|
-| applicationId | `com.gmail.morningcloud.mail.pacara` |
+| applicationId | `io.github.morning_cloud.pacara`（ストア上の ID。公開後は変更不可） |
 | namespace（Javaパッケージ） | `com.gmail.morningcloud.mail` |
 | 言語 | Java |
 | compileSdk / targetSdk | 36（Android 16） |
