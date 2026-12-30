@@ -1,4 +1,4 @@
-package com.gmail.morningcloud.mail.ui;
+package io.github.morning_cloud.pacara.ui;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -8,9 +8,9 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.gmail.morningcloud.mail.R;
-import com.gmail.morningcloud.mail.nfc.TransactionType;
-import com.gmail.morningcloud.mail.nfc.TransitLog;
+import io.github.morning_cloud.pacara.R;
+import io.github.morning_cloud.pacara.nfc.TransactionType;
+import io.github.morning_cloud.pacara.nfc.TransitLog;
 
 import java.util.ArrayList;
 import java.util.List;

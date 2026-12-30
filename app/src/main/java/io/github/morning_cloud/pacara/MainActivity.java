@@ -1,4 +1,4 @@
-package com.gmail.morningcloud.mail;
+package io.github.morning_cloud.pacara;
 
 import android.nfc.NfcAdapter;
 import android.nfc.Tag;
@@ -13,11 +13,11 @@ import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.gmail.morningcloud.mail.nfc.CardData;
-import com.gmail.morningcloud.mail.nfc.FelicaCard;
-import com.gmail.morningcloud.mail.nfc.NfcLog;
-import com.gmail.morningcloud.mail.ui.HistoryAdapter;
-import com.gmail.morningcloud.mail.ui.SystemBars;
+import io.github.morning_cloud.pacara.nfc.CardData;
+import io.github.morning_cloud.pacara.nfc.FelicaCard;
+import io.github.morning_cloud.pacara.nfc.NfcLog;
+import io.github.morning_cloud.pacara.ui.HistoryAdapter;
+import io.github.morning_cloud.pacara.ui.SystemBars;
 
 import java.util.Locale;
 

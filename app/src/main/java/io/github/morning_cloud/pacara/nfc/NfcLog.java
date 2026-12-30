@@ -1,8 +1,8 @@
-package com.gmail.morningcloud.mail.nfc;
+package io.github.morning_cloud.pacara.nfc;
 
 import android.util.Log;
 
-import com.gmail.morningcloud.mail.BuildConfig;
+import io.github.morning_cloud.pacara.BuildConfig;
 
 /**
  * カード読み取りの診断ログ（logcat）。

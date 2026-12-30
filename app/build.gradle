@@ -13,7 +13,7 @@ def buildStamp = buildDate.format("yyyyMMdd-HHmmss", jst)           // ファイ
 def buildId = "PaCaRa-" + buildStamp                                // ビルドID
 
 android {
-    namespace 'com.gmail.morningcloud.mail'
+    namespace 'io.github.morning_cloud.pacara'
     compileSdk 36
 
     defaultConfig {

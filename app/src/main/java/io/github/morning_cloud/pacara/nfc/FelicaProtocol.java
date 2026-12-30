@@ -1,4 +1,4 @@
-package com.gmail.morningcloud.mail.nfc;
+package io.github.morning_cloud.pacara.nfc;
 
 import android.nfc.tech.NfcF;
 

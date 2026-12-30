@@ -1,4 +1,4 @@
-package com.gmail.morningcloud.mail.ui;
+package io.github.morning_cloud.pacara.ui;
 
 import android.view.View;
 

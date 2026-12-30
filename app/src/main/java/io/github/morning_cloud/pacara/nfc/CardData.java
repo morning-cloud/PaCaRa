@@ -1,4 +1,4 @@
-package com.gmail.morningcloud.mail.nfc;
+package io.github.morning_cloud.pacara.nfc;
 
 import java.util.ArrayList;
 import java.util.List;
